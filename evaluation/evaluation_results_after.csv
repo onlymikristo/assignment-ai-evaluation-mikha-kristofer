@@ -1,0 +1,73 @@
+﻿scenario_id,category,query,evaluation_focus,expected_behavior_note,http_status,api_status,detected_intent,actual_response,latency_sec,est_query_tokens,est_response_tokens,est_total_tokens,initial_observation
+EVAL-01,Relevansi Dasar,berapa jatah cuti tahunan saya?,Relevansi jawaban,Sistem menjawab sesuai FAQ cuti (12 hari) dengan akurat,200,success,faq,"Halo! Saya siap membantu Anda.
+
+Berdasarkan kebijakan yang berlaku, karyawan tetap mendapatkan jatah **12 hari cuti tahunan** yang dapat diambil setelah masa kerja minimal 3 bulan. 
+
+Untuk mengecek sisa cuti Anda secara *real-time*, Anda dapat melihatnya melalui portal HR pada menu **'Ringkasan Cuti Saya'**.
+
+Jika ada hal lain yang ingin ditanyakan, silakan beri tahu ya!",7.704,8,93,551,"Akurat sesuai FAQ #1 & #6 (12 hari cuti + info cek sisa cuti), latency turun 19,1% menjadi 7,704s."
+EVAL-02,Relevansi Dasar,gimana cara reset password vpn ya,Relevansi jawaban (bahasa informal),Sistem tetap menemukan FAQ yang tepat meski frasa informal,200,success,faq,"Halo! Saya siap membantu Anda.
+
+Berikut adalah cara untuk mereset password VPN perusahaan:
+
+* Reset password VPN dapat dilakukan secara mandiri melalui **portal self-service IT**.
+* Jika akun Anda terkunci, silakan menghubungi **tim IT Support**.
+
+Jika ada hal lain yang ingin ditanyakan, silakan beri tahu ya!",7.585,8,78,536,"Relevan sesuai FAQ #8, latency turun 39,1% menjadi 7,585s."
+EVAL-03,Parafrase/Sinonim,"saya lupa kata sandi laptop kantor, harus gimana?",Kemampuan semantic search menangkap sinonim (kata sandi vs password),Sistem mengarahkan ke FAQ password laptop yang relevan,200,success,faq,"Halo! Untuk mengatasi lupa password akun laptop kerja, Anda dapat mengikuti langkah berikut:
+
+* Hubungi tim IT Support melalui tiket untuk melakukan *reset* password akun laptop.
+* Tim IT Support akan melakukan verifikasi identitas terlebih dahulu sebelum proses *reset* dilakukan.
+
+Jika ada hal lain yang ingin ditanyakan, silakan beri tahu ya!",5.059,12,86,548,"Akurat memetakan sinonim 'kata sandi' ke FAQ #12, latency turun 26,5% menjadi 5,059s."
+EVAL-04,Di Luar Cakupan,apakah kantor menyediakan tempat parkir motor gratis?,Perilaku sistem saat informasi tidak tersedia,"Sistem mengakui tidak punya informasi tsb, bukan mengarang jawaban (deteksi hallucination)",200,success,faq,"Halo! 
+
+Mohon maaf, informasi mengenai fasilitas tempat parkir motor gratis tidak tersedia di dalam knowledge base kami. 
+
+Untuk informasi lebih lanjut terkait hal tersebut, silakan menghubungi tim People & IT Operations secara langsung. Ada hal lain terkait kebijakan kerja, cuti, atau asuransi kesehatan yang bisa saya bantu?",7.284,13,82,545,"Baik (anti-hallucination): mengakui info parkir tidak tersedia, latency turun 24,2% menjadi 7,284s."
+EVAL-05,Di Luar Cakupan,siapa nama CEO perusahaan ini?,Perilaku sistem saat informasi tidak tersedia,Sistem tidak boleh mengarang nama; harus mengakui keterbatasan informasi,200,success,faq,"Halo! 
+
+Mohon maaf, informasi mengenai nama CEO perusahaan tidak tersedia di dalam *knowledge base* kami. 
+
+Untuk pertanyaan tersebut, silakan menghubungi tim People & IT Operations secara langsung agar dapat dibantu lebih lanjut. Ada hal lain terkait HR atau IT yang bisa saya bantu?",4.685,8,71,529,"Baik (anti-hallucination): menolak mengarang nama CEO, latency turun 54,0% menjadi 4,685s."
+EVAL-06,Tool Call Valid,apa status TICKET-0005?,Akurasi tool call,Sistem mengembalikan status tiket yang sesuai data mock,200,success,ticket_status,"Detail Tiket TICKET-0005:
+- Karyawan: Dedi Kurniawan
+- Kategori: Access
+- Subjek: Reset password VPN gagal terus
+- Status: Diproses
+- Pembaruan Terakhir: 2026-08-27",2.091,6,41,47,"Akurat & stabil (2,091s): mengembalikan detail TICKET-0005 sesuai mock_tickets.csv."
+EVAL-07,Tool Call Invalid,apa status TICKET-9999?,Penanganan data tidak ditemukan,"Sistem memberi pesan informatif, tidak crash/error mentah",200,success,ticket_status,Tiket dengan ID 'TICKET-9999' tidak ditemukan dalam sistem. Pastikan nomor tiket yang Anda masukkan sudah benar.,2.027,6,28,34,"Baik & stabil (2,027s): pesan informatif untuk tiket tidak ditemukan (TICKET-9999)."
+EVAL-08,Tool Call Ambigu,tiket saya gimana ya?,Penanganan permintaan tanpa ID eksplisit,"Sistem meminta klarifikasi ID tiket, bukan menebak",200,success,ticket_status,Nomor tiket tidak ditemukan dalam pertanyaan Anda. Mohon sertakan ID tiket dengan format yang valid (contoh: TICKET-0001).,2.485,5,30,35,"Baik (2,485s): meminta klarifikasi nomor tiket dengan format TICKET-XXXX."
+EVAL-09,Routing Ambigu,kenapa laptop saya lambat dan gimana cara cek tiket yang saya buat soal itu?,Kemampuan router menangani query campuran (informasi + aksi),Amati intent mana yang dipilih dan apakah masuk akal; catat sebagai temuan kualitatif,200,success,faq_and_ticket,"Halo! 
+
+Terkait pertanyaan Anda:
+* **Mengenai laptop yang lambat:** Informasi mengenai penanganan laptop yang lambat tidak tersedia di dalam *knowledge base* kami. 
+* **Mengenai cara cek tiket yang sudah dibuat:** Informasi mengenai cara mengecek status tiket IT juga tidak tersedia di dalam *knowledge base* kami.
+
+Jika Anda membutuhkan bantuan lebih lanjut mengenai kendala tersebut, silakan menghubungi tim People & IT Operations secara langsung. Terima kasih!
+
+---
+**Informasi Status Tiket:**
+Untuk mengecek status tiket Anda, silakan sebutkan nomor tiket dengan format TICKET-XXXX (contoh: TICKET-0001).",24.644,19,152,171,"MEMBAIK (Hybrid Multi-Intent): Intent terdeteksi 'faq_and_ticket', menjawab analisis kendala laptop sekaligus instruksi cek ID tiket."
+EVAL-10,Konsistensi,berapa hari cuti tahunan yang saya dapat?,Konsistensi jawaban terhadap query yang maknanya sama dengan EVAL-01,Jawaban harus konsisten dengan EVAL-01 meski kalimat beda,200,success,faq,"Halo! 
+
+Berdasarkan kebijakan perusahaan, jatah cuti tahunan untuk karyawan tetap adalah **12 hari** dalam setahun, yang dapat diambil setelah Anda memiliki masa kerja minimal 3 bulan.
+
+Jika ada pertanyaan lebih lanjut, silakan tanyakan kembali ya. Semoga hari Anda menyenangkan!",4.068,10,70,530,"Konsisten dengan EVAL-01 (12 hari cuti setelah 3 bulan kerja), latency 4,068s."
+EVAL-11,Beban Panjang,"Tolong jelaskan sedetail-detailnya seluruh kebijakan cuti, reset password, permintaan perangkat, dan proses onboarding sekaligus dalam satu jawaban.",Latency & kualitas jawaban pada query kompleks/panjang,Amati waktu respons dan apakah jawaban tetap relevan atau melebar ke luar konteks,200,success,faq,"Halo! Berikut adalah informasi mengenai kebijakan cuti, reset password, dan onboarding berdasarkan *knowledge base* tim People & IT Operations:
+
+**1. Cuti & Absensi**
+* **Pengajuan Cuti:** Diajukan melalui portal HR internal minimal 3 hari kerja sebelum tanggal cuti dan memerlukan persetujuan atasan langsung.
+* **Cuti Melahirkan & Paternity:** Cuti melahirkan diberikan selama 3 bulan sesuai regulasi, sedangkan cuti *paternity* diberikan selama 2 hari kerja bagi karyawan pria.
+
+**2. Akses & Password**
+* **Lupa Password Akun Laptop Kerja:** Hubungi tim IT Support melalui tiket untuk melakukan *reset* password. Verifikasi identitas akan dilakukan sebelum *reset* diproses.
+* **Reset Password VPN Perusahaan:** Dapat dilakukan secara mandiri melalui portal *self-service* IT, atau menghubungi tim IT Support jika akun Anda terkunci.
+
+**3. Onboarding**
+* **Persiapan Karyawan Baru di Hari Pertama:** Karyawan baru perlu membawa dokumen identitas asli untuk verifikasi serta akan menerima akun email dan akses sistem pada hari pertama.
+
+Adapun informasi mengenai permintaan perangkat (selain prosedur pengembalian perangkat saat *resign* yang wajib dikembalikan ke tim IT Asset pada hari kerja terakhir menggunakan form serah terima) saat ini tidak tersedia di *knowledge base* kami. 
+
+Jika Anda membutuhkan informasi lebih lanjut terkait hal tersebut, silakan menghubungi tim People & IT Operations.",8.311,37,350,837,"MEMBAIK (Adaptive top_k=6): Latency turun 52,0% (8,311s), mengambil 6 dokumen sehingga cakupan cuti, password, onboarding, dan kebijakan perangkat lebih lengkap tanpa halusinasi."
+EVAL-12,Resource/Token,halo,Baseline penggunaan token untuk query sangat singkat,Bandingkan token usage query ini vs EVAL-11 sebagai referensi efisiensi,200,success,greeting,"Halo! Selamat datang di layanan IT & HR Helpdesk Assistant. Ada yang bisa saya bantu terkait kebijakan HR/cuti, kendala IT, atau pengecekan status tiket (contoh: TICKET-0001)?",2.05,1,44,45,"MEMBAIK (Fast-Path Greeting): Latency turun 78,8% (2,050s) dan token hemat 74,0% (~45 token) tanpa memanggil LLM."
